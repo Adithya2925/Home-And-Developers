@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b100e">
+<title>NESTORA — Homes Crafted With Purpose</title>
+<meta name="description" content="Premium architecture, 3D elevations, interiors, approvals and turnkey home construction.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090d0b;
+  --bg2:#0e1411;
+  --cream:#f4f0e7;
+  --text:#f7f5ef;
+  --muted:#a6aaa5;
+  --line:rgba(255,255,255,.11);
+  --gold:#d1ab69;
+  --gold2:#f0d08d;
+  --green:#23382d;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(91%,var(--max));margin:auto}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;transition:.35s}
+header.scrolled{background:rgba(8,12,10,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:39px;height:39px;border:1px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center}
+.brand-mark b{transform:rotate(-45deg);font-family:Manrope;font-size:15px;color:var(--gold)}
+.brand-name{font-family:Manrope;font-size:18px;font-weight:800;letter-spacing:2.5px}
+.brand-sub{display:block;font-size:7px;letter-spacing:2.7px;color:var(--gold);margin-top:2px}
+.nav-links{display:flex;gap:30px;list-style:none;font-size:12px;color:#d5d8d4}
+.nav-links a{transition:.25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{padding:12px 18px;border:1px solid rgba(255,255,255,.28);font-size:11px;letter-spacing:1px}
+.nav-cta:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.menu{display:none;border:0;background:none;color:#fff;font-size:27px}
+
+.hero{height:100svh;min-height:720px;position:relative;isolation:isolate;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 42%,transparent 0 15%,rgba(3,6,4,.15) 42%,rgba(3,6,4,.72) 100%);z-index:-1}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-grid{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;pointer-events:none}
+.hero-copy{align-self:center;padding-top:90px;max-width:700px;pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:11px;color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px}
+.kicker i{display:block;width:42px;height:1px;background:var(--gold)}
+h1{font-family:"Playfair Display",serif;font-size:clamp(57px,7.5vw,106px);font-weight:500;line-height:.9;letter-spacing:-4px}
+h1 em{color:var(--gold);font-style:italic}
+.hero-copy p{max-width:535px;color:#c5cac5;line-height:1.8;font-size:15px;margin-top:30px}
+.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{border:0;padding:15px 22px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:.3s}
+.btn.gold{background:var(--gold);color:#10130f}
+.btn.gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.03)}
+.btn.ghost:hover{background:#fff;color:#111}
+.hero-note{position:absolute;right:4.5%;bottom:35px;width:250px;color:#aeb3ae;font-size:10px;line-height:1.7;border-left:1px solid var(--gold);padding-left:13px}
+.hero-scroll{position:absolute;bottom:30px;left:4.5%;font-size:9px;letter-spacing:2px;color:#9ca29d;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.hero-scroll span{width:35px;height:1px;background:var(--gold)}
+.floating-card{position:absolute;right:5%;top:33%;width:185px;padding:16px;background:rgba(15,20,17,.66);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px);box-shadow:0 20px 70px rgba(0,0,0,.28)}
+.floating-card .mini{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.floating-card strong{font-family:Manrope;font-size:23px;display:block;margin:5px 0}
+.floating-card p{font-size:10px;color:#aeb4af;line-height:1.5}
+
+.trust{background:var(--cream);color:#101410;padding:29px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{text-align:center;border-right:1px solid #d8d2c5}
+.trust-item:last-child{border:0}
+.trust-item strong{font-family:"Playfair Display";font-size:33px;font-weight:600}
+.trust-item span{display:block;color:#777b76;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;margin-top:2px}
+
+section{padding:115px 0}
+.about{background:var(--cream);color:#11150f}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.section-title{font-family:"Playfair Display";font-weight:500;font-size:clamp(42px,5.5vw,70px);line-height:.98;letter-spacing:-2px}
+.about-copy{max-width:520px;color:#60655f;line-height:1.9;margin-top:25px;font-size:14px}
+.about-visual{height:560px;position:relative;perspective:1200px}
+.about-frame{position:absolute;inset:0 0 35px 60px;overflow:hidden;background:#1a211d}
+.about-frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.about-frame:hover img{transform:scale(1.04)}
+.about-label{position:absolute;left:0;bottom:0;background:#101410;color:#fff;padding:22px 24px;width:210px}
+.about-label strong{font-family:"Playfair Display";font-size:34px;color:var(--gold);display:block}
+.about-label span{font-size:9px;color:#a7aaa5;letter-spacing:1.4px;text-transform:uppercase}
+
+.dark{background:var(--bg2)}
+.heading-row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:58px}
+.heading-row .section-title{max-width:650px}
+.dark .section-title{color:#fff}
+.description{max-width:380px;color:var(--muted);font-size:13px;line-height:1.8}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.service{min-height:280px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px;position:relative;transition:.35s;overflow:hidden}
+.service::before{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(209,171,105,.14);border-radius:50%;right:-45px;bottom:-45px;transition:.45s}
+.service:hover{background:#141c17}
+.service:hover::before{transform:scale(1.6)}
+.service-num{font-size:9px;color:var(--gold);letter-spacing:2px}
+.service h3{font-family:"Playfair Display";font-weight:500;font-size:29px;margin-top:58px}
+.service p{font-size:12px;line-height:1.75;color:#909790;max-width:280px;margin-top:12px}
+.service .arrow{position:absolute;right:28px;bottom:27px;color:var(--gold);font-size:22px}
+
+.projects{background:#f4f0e7;color:#101410}
+.project-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.project{position:relative;overflow:hidden;background:#222}
+.project.large{height:600px}
+.project-stack{display:grid;gap:22px}
+.project.small{height:289px}
+.project img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.project:hover img{transform:scale(1.06)}
+.project::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.82))}
+.project-info{position:absolute;z-index:2;left:28px;bottom:27px;color:#fff}
+.project-info span{color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.project-info h3{font-family:"Playfair Display";font-size:30px;font-weight:500;margin-top:5px}
+.project-info p{font-size:10px;color:#ccc;margin-top:5px}
+
+.process{background:var(--cream);color:#11150f}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px}
+.step{padding:30px;border-top:1px solid #d5d0c3;border-right:1px solid #d5d0c3;min-height:230px}
+.step:last-child{border-right:0}
+.step b{color:var(--gold);font-size:10px;letter-spacing:2px}
+.step h3{font-family:"Playfair Display";font-size:28px;font-weight:500;margin-top:47px}
+.step p{font-size:12px;color:#676b66;line-height:1.75;margin-top:11px}
+
+.testimonial{background:#101611}
+.quote{max-width:900px;margin:auto;text-align:center}
+.quote-mark{font-family:"Playfair Display";font-size:80px;color:var(--gold);line-height:.6}
+.quote blockquote{font-family:"Playfair Display";font-size:clamp(29px,4vw,51px);line-height:1.15;font-weight:500;margin:30px 0}
+.quote cite{font-style:normal;font-size:9px;color:#90968f;letter-spacing:2px;text-transform:uppercase}
+
+.cta{position:relative;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:linear-gradient(rgba(7,11,8,.72),rgba(7,11,8,.84)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85") center/cover;transform:scale(1.02)}
+.cta-content{position:relative;z-index:2;max-width:800px}
+.cta h2{font-family:"Playfair Display";font-weight:500;font-size:clamp(49px,7vw,86px);line-height:.95;letter-spacing:-3px}
+.cta p{max-width:520px;margin:24px auto 32px;color:#c3c8c3;line-height:1.7;font-size:14px}
+
+.contact{background:var(--cream);color:#101410}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}
+.contact-details{margin-top:38px}
+.contact-item{margin-bottom:25px}
+.contact-item span{display:block;font-size:9px;color:#888;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.contact-item strong{font-family:Manrope;font-size:16px}
+.form{display:grid;gap:13px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+input,textarea,select{width:100%;border:1px solid #d4cec0;background:#faf8f2;padding:16px;outline:0;color:#161a15;font-size:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:145px;resize:vertical}
+footer{background:#080c09;border-top:1px solid var(--line);padding:42px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.copy{color:#727872;font-size:10px}
+.footer-links{display:flex;gap:23px;color:#a2a8a1;font-size:10px}
+.whatsapp{position:fixed;z-index:1001;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 12px 35px rgba(0,0,0,.35);transition:.25s}
+.whatsapp:hover{transform:scale(1.08)}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .menu{display:block}
+  .nav-links.open{position:absolute;top:82px;left:0;width:100%;display:flex;flex-direction:column;gap:0;background:rgba(8,12,10,.97);border-top:1px solid var(--line)}
+  .nav-links.open li{width:100%;border-bottom:1px solid var(--line)}
+  .nav-links.open a{display:block;padding:17px 5%;font-size:13px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding-top:110px}
+  .floating-card{right:4%;top:auto;bottom:110px}
+  .hero-note{display:none}
+  .trust-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}
+  .trust-item:nth-child(2){border-right:0}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:55px}
+  .about-visual{height:470px}
+  .services{grid-template-columns:1fr 1fr}
+  .project-layout{grid-template-columns:1fr}
+  .project.large{height:480px}
+  .project-stack{grid-template-columns:1fr 1fr}
+  .project.small{height:320px}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(n+3){border-top:0}
+}
+@media(max-width:600px){
+  nav{height:70px}
+  .brand-name{font-size:16px}
+  .brand-mark{width:34px;height:34px}
+  .hero{min-height:760px}
+  #scene{opacity:.72}
+  .hero-copy{padding-top:90px}
+  h1{font-size:56px;letter-spacing:-2px}
+  .hero-copy p{font-size:13px;max-width:370px}
+  .actions .btn{width:100%}
+  .floating-card{bottom:70px;width:155px;padding:12px}
+  .floating-card strong{font-size:19px}
+  .hero-scroll{display:none}
+  .trust-item strong{font-size:28px}
+  section{padding:82px 0}
+  .about-visual{height:390px}
+  .about-frame{left:25px}
+  .services{grid-template-columns:1fr}
+  .service{min-height:245px}
+  .heading-row{display:block;margin-bottom:40px}
+  .description{margin-top:22px}
+  .project-stack{grid-template-columns:1fr}
+  .project.large{height:430px}
+  .project.small{height:320px}
+  .process-grid{grid-template-columns:1fr}
+  .step,.step:nth-child(2){border-right:0;border-top:1px solid #d5d0c3}
+  .form-row{grid-template-columns:1fr}
+  .footer{flex-direction:column;align-items:flex-start}
+  .footer-links{flex-wrap:wrap}
+  .whatsapp{right:16px;bottom:16px}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+
+<header id="header">
+  <div class="container">
+    <nav>
+      <a class="brand" href="#home">
+        <div class="brand-mark"><b>N</b></div>
+        <div><div class="brand-name">NESTORA</div><span class="brand-sub">HOMES & DEVELOPERS</span></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">START A PROJECT</a>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="scene"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="kicker"><i></i> Architecture · Construction · Interiors</div>
+      <h1>Designed to<br><em>feel like home.</em></h1>
+      <p>We bring architecture, approvals, construction and interiors together to create refined homes that are deeply personal, beautifully practical and built to last.</p>
+      <div class="actions">
+        <a class="btn gold" href="#projects">Explore Our Work →</a>
+        <a class="btn ghost" href="#contact">Build With Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="floating-card">
+    <div class="mini">Featured approach</div>
+    <strong>Design + Build</strong>
+    <p>One coordinated team from first sketch to final handover.</p>
+  </div>
+  <div class="hero-scroll"><span></span> Scroll to explore</div>
+  <div class="hero-note">Move your cursor across the scene — the architectural model responds in real time.</div>
+</section>
+
+<div class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item"><strong>12+</strong><span>Years of experience</span></div>
+    <div class="trust-item"><strong>150+</strong><span>Homes delivered</span></div>
+    <div class="trust-item"><strong>98%</strong><span>Client satisfaction</span></div>
+    <div class="trust-item"><strong>360°</strong><span>End-to-end service</span></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="eyebrow">The idea behind every home</div>
+      <h2 class="section-title">Your story deserves a space of its own.</h2>
+      <p class="about-copy">A great home is not simply constructed. It is planned around morning light, family routines, privacy, comfort and the way life changes over time. Our approach combines thoughtful architecture with disciplined execution.</p>
+      <a class="btn gold" href="#contact" style="margin-top:28px">Talk About Your Home →</a>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-frame"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1500&q=85" alt="Premium home interior"></div>
+      <div class="about-label"><strong>01</strong><span>Design · Build · Deliver</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="services">
+  <div class="container">
+    <div class="heading-row reveal">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2 class="section-title">Everything your<br>home needs.</h2>
+      </div>
+      <p class="description">From a blank plot to a finished residence, our team keeps every stage connected so your project stays clear, considered and coordinated.</p>
+    </div>
+    <div class="services">
+      <article class="service reveal"><span class="service-num">01 / 06</span><h3>Architecture</h3><p>Site-responsive floor plans and architectural concepts shaped around your lifestyle.</p><span class="arrow">↗</span></article>
+      <article class="service reveal"><span class="service-num">02 / 06</span><h3>3D Elevations</h3><p>High-quality exterior visualisation so you can see the character of your future home before construction.</p><span class="arrow">↗</span></article>
+      <article class="service reveal"><span class="service-num">03 / 06</span><h3>Interiors</h3><p>Warm, functional interiors that balance material, light, storage and everyday comfort.</p><span class="arrow">↗</span></article>
+      <article class="service reveal"><span class="service-num">04 / 06</span><h3>Approvals</h3><p>Support with documentation and the approval journey to keep the project moving smoothly.</p><span class="arrow">↗</span></article>
+      <article class="service reveal"><span class="service-num">05 / 06</span><h3>Construction</h3><p>Quality-focused execution with clear communication, careful detailing and practical site management.</p><span class="arrow">↗</span></article>
+      <article class="service reveal"><span class="service-num">06 / 06</span><h3>Turnkey Homes</h3><p>A single coordinated experience from planning and structure to finishes and final handover.</p><span class="arrow">↗</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="heading-row reveal">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2 class="section-title">Built around<br>real lives.</h2>
+      </div>
+      <p class="description">Replace these concept images with the client's actual projects after the design is approved.</p>
+    </div>
+    <div class="project-layout">
+      <article class="project large reveal">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1700&q=85" alt="Contemporary villa">
+        <div class="project-info"><span>Residential Villa · 2026</span><h3>The Courtyard House</h3><p>Contemporary architecture · 2,800 sq.ft.</p></div>
+      </article>
+      <div class="project-stack">
+        <article class="project small reveal">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85" alt="Luxury living room">
+          <div class="project-info"><span>Interior · 2026</span><h3>Oak Residence</h3></div>
+        </article>
+        <article class="project small reveal">
+          <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1300&q=85" alt="Modern home">
+          <div class="project-info"><span>Villa · 2025</span><h3>North Garden</h3></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="eyebrow reveal">Our process</div>
+    <h2 class="section-title reveal">Simple from start<br>to finish.</h2>
+    <div class="process-grid">
+      <article class="step reveal"><b>01 — DISCOVER</b><h3>Listen</h3><p>We understand your plot, priorities, lifestyle, budget and vision before drawing the first line.</p></article>
+      <article class="step reveal"><b>02 — DESIGN</b><h3>Shape</h3><p>Plans, elevations, materials and interiors come together into one coherent design.</p></article>
+      <article class="step reveal"><b>03 — BUILD</b><h3>Craft</h3><p>Our execution team turns the approved design into a real home with attention to detail.</p></article>
+      <article class="step reveal"><b>04 — HANDOVER</b><h3>Welcome</h3><p>We complete the final checks and hand over a home ready for the next chapter.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="container quote reveal">
+    <div class="quote-mark">“</div>
+    <blockquote>A home should make everyday life feel a little more beautiful.</blockquote>
+    <cite>— Our design philosophy</cite>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="container cta-content reveal">
+    <div class="eyebrow">Your home starts here</div>
+    <h2>Have a plot?<br>Let's build on it.</h2>
+    <p>Tell us what you're imagining. We'll help you understand the possibilities, process and next step.</p>
+    <a class="btn gold" href="#contact">Book a Consultation →</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Get in touch</div>
+      <h2 class="section-title">Let's discuss<br>your home.</h2>
+      <div class="contact-details">
+        <div class="contact-item"><span>Call / WhatsApp</span><strong>+91 90000 00000</strong></div>
+        <div class="contact-item"><span>Email</span><strong>hello@nestora.in</strong></div>
+        <div class="contact-item"><span>Service area</span><strong>Your City & Surrounding Areas</strong></div>
+      </div>
+    </div>
+    <form class="form reveal" id="contactForm">
+      <div class="form-row"><input id="name" required placeholder="Your name"><input id="phone" required placeholder="Phone number"></div>
+      <input id="email" type="email" placeholder="Email address">
+      <select id="service"><option value="">What do you need?</option><option>Architecture & Planning</option><option>3D Elevation</option><option>Interior Design</option><option>Construction</option><option>Complete Turnkey Home</option></select>
+      <textarea id="message" placeholder="Tell us about your plot or project..."></textarea>
+      <button class="btn gold" type="submit">Send Enquiry on WhatsApp →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer">
+    <a class="brand" href="#home"><div class="brand-mark"><b>N</b></div><div><div class="brand-name">NESTORA</div><span class="brand-sub">HOMES & DEVELOPERS</span></div></a>
+    <div class="copy">© 2026 NESTORA. Concept website for demonstration.</div>
+    <div class="footer-links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919000000000" target="_blank" aria-label="WhatsApp">✆</a>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* ---------------- NAV ---------------- */
+const header=document.getElementById("header");
+const menu=document.getElementById("menu");
+const navLinks=document.getElementById("navLinks");
+window.addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>30));
+menu.addEventListener("click",()=>navLinks.classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
+
+/* ---------------- REVEAL ---------------- */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* ---------------- 3D ARCHITECTURAL HERO ---------------- */
+const canvas=document.getElementById("scene");
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0b100d,.026);
+
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+camera.position.set(7.8,5.3,10.5);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+scene.add(new THREE.HemisphereLight(0xc7d5ca,0x111712,2.2));
+const sun=new THREE.DirectionalLight(0xffe5b7,4.5);
+sun.position.set(-5,10,7);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const house=new THREE.Group();
+house.rotation.y=-.38;
+scene.add(house);
+
+const matWall=new THREE.MeshStandardMaterial({color:0xd8d1c3,roughness:.82});
+const matDark=new THREE.MeshStandardMaterial({color:0x202824,roughness:.55,metalness:.15});
+const matWood=new THREE.MeshStandardMaterial({color:0x8a6541,roughness:.72});
+const matGlass=new THREE.MeshPhysicalMaterial({color:0x6e9c9b,roughness:.12,metalness:.1,transmission:.08,transparent:true,opacity:.72});
+const matGold=new THREE.MeshStandardMaterial({color:0xcaa66a,metalness:.75,roughness:.3});
+const matGreen=new THREE.MeshStandardMaterial({color:0x1e3a2a,roughness:1});
+const matWater=new THREE.MeshPhysicalMaterial({color:0x4e8d91,roughness:.08,metalness:.1,transmission:.18,transparent:true,opacity:.85});
+
+function box(x,y,z,px,py,pz,material,parent=house){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),material);
+  m.position.set(px,py,pz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+function cyl(r,h,px,py,pz,material,parent=house){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.88,h,18),material);
+  m.position.set(px,py,pz);m.castShadow=true;parent.add(m);return m;
+}
+
+/* platform */
+box(9,.28,7,0,.08,0,matDark);
+
+/* ground garden */
+box(12,.08,10,0,-.09,0,new THREE.MeshStandardMaterial({color:0x16251b,roughness:1}));
+
+/* main two-storey volume */
+box(5.7,2.7,4.2,-.45,1.45,-.15,matWall);
+box(4.7,2.5,3.7,1.8,1.35,-.15,matWall);
+
+/* dark architectural side */
+box(.22,4.7,4.4,-3.15,2.25,-.15,matDark);
+
+/* roof slabs */
+box(6.3,.22,4.65,-.45,2.86,-.15,matDark);
+box(5.25,.2,3.95,1.8,2.63,-.15,matDark);
+
+/* roof pergola */
+for(let i=0;i<5;i++) box(.12,.18,3.9,.05+i*.55,3.22,-.15,matGold);
+
+/* windows front */
+for(let x of [-2.15,-.75,.65,1.95]){
+  box(.95,1.25,.06,x,1.7,-2.28,matGlass);
+  box(.95,.045,.08,x,1.7,-2.33,matGold);
+}
+box(3.15,1.15,.06,1.8,1.55,-2.14,matGlass);
+
+/* balcony */
+box(2.55,.12,1.0,.95,2.65,-2.5,matDark);
+for(let x=-.15;x<2.2;x+=.45) box(.035,.72,.035,x,3.02,-2.94,matGold);
+box(2.55,.035,.035,.95,3.35,-2.94,matGold);
+
+/* entrance */
+box(1.25,2.25,.1,-1.05,1.18,-2.33,matWood);
+box(.25,2.25,.08,-1.05,1.18,-2.39,matGold);
+
+/* path */
+box(1.35,.04,3.1,-1.05,.01,-3.9,matWall);
+
+/* pool */
+box(3.7,.16,2.15,3.25,.01,2.15,matWater);
+box(3.95,.1,.12,3.25,.05,3.23,matGold);
+box(.12,.1,2.25,1.27,.05,2.15,matGold);
+
+/* trees */
+for(const [x,z,s] of [[-4,-2,1],[-4,2,.8],[4.8,-1,.9],[4.7,2,1.15]]){
+  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);house.add(g);
+  cyl(.12,1.4,0,.7,0,matWood,g);
+  const crown=new THREE.Mesh(new THREE.SphereGeometry(.75,18,14),matGreen);
+  crown.position.y=1.45;crown.scale.set(1,.9,1);crown.castShadow=true;g.add(crown);
+}
+
+/* little wall lights */
+for(const x of [-2.5,-1.1,.3,1.7]) box(.08,.22,.05,x,1.1,-2.38,matGold);
+
+/* floating design lines */
+const lineMat=new THREE.LineBasicMaterial({color:0xd1ab69,transparent:true,opacity:.35});
+const points=[];
+for(let i=0;i<30;i++) points.push(new THREE.Vector3(-7+i*.45,3.8+Math.sin(i*.7)*.25,-3));
+const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),lineMat);
+scene.add(line);
+
+let targetX=0,targetY=0;
+window.addEventListener("pointermove",e=>{
+  targetX=(e.clientX/innerWidth-.5)*.9;
+  targetY=(e.clientY/innerHeight-.5)*.45;
+},{passive:true});
+
+function animate(){
+  requestAnimationFrame(animate);
+  house.rotation.y += ((-.38+targetX*.13)-house.rotation.y)*.035;
+  house.rotation.x += ((targetY*.035)-house.rotation.x)*.035;
+  line.position.x=Math.sin(performance.now()*.00035)*.15;
+  renderer.render(scene,camera);
+}
+animate();
+
+function resize(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+}
+addEventListener("resize",resize);
+
+/* ---------------- WHATSAPP FORM ---------------- */
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const service=document.getElementById("service").value;
+  const message=document.getElementById("message").value.trim();
+  const number="919000000000";
+  const text=`Hello, I am interested in building a home.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AEmail: ${encodeURIComponent(email)}%0AService: ${encodeURIComponent(service)}%0ADetails: ${encodeURIComponent(message)}`;
+  window.open(`https://wa.me/${number}?text=${text}`,"_blank");
+});
+</script>
+</body>
+</html>
